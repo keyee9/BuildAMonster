@@ -48,14 +48,48 @@ class Monster extends Phaser.Scene {
         my.sprite.lefteye=this.add.sprite(this.bodyX-50, this.bodyY-80,"monsterParts", "detail_yellow_horn_large.png");
         my.sprite.lefteye.flipX=true;
         my.sprite.righteye=this.add.sprite(this.bodyX+50, this.bodyY-80,"monsterParts", "detail_yellow_horn_large.png");
-        my.sprite.body = this.add.sprite(this.bodyX, this.bodyY+30, "monsterParts", "mouthA.png");
-        
+        my.sprite.smile = this.add.sprite(this.bodyX, this.bodyY+30, "monsterParts", "mouthA.png");
+        my.sprite.closedfangs = this.add.sprite(this.bodyX, this.bodyY+30, "monsterParts", "mouth_closed_fangs.png");
+        my.sprite.closedfangs.visible=false;
+
+        this.aKey= this.input.keyboard.addKey('A');
+        this.dKey= this.input.keyboard.addKey('D');
+        this.fKey= this.input.keyboard.addKey('F');
+        this.sKey= this.input.keyboard.addKey('S');
     }
 
     update() {
         let my = this.my;    // create an alias to this.my for readability
 
-       
-    }
+        if (this.aKey.isDown){
+            for (let key in my.sprite) {
+        
+        my.sprite[key].x += 1;
+            }
+            }
+                    if (this.dKey.isDown){
+                my.sprite.body.x-=1;
+                my.sprite.leftArm.x-=1;
+                my.sprite.rightArm.x-=1;
+                my.sprite.leftLeg.x-=1;
+                my.sprite.right.x-=1;
+                my.sprite.eye.x-=1;
+                my.sprite.lefteye.x-=1;
+                my.sprite.righteye.x-=1;
+                my.sprite.smile.x-=1;
+                my.sprite.closedfangs.x-=1;
+            }
+        
+
+
+       	this.fKey.on('down', (key, event) => {
+        my.sprite.smile.visible=false;
+        my.sprite.closedfangs.visible=true;
+    });
+        this.sKey.on('down', (key, event) => {
+        my.sprite.smile.visible=true;
+        my.sprite.closedfangs.visible=false;
+    });
+}
 
 }
